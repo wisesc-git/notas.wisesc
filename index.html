@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal NF — WISE</title>
+
+<!-- Ícone e nome na tela de início -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portal NF">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0E3B33">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style>
+html,body{margin:0;padding:0;height:100%;background:#0E3B33;overflow:hidden}
+iframe{border:0;width:100%;height:100%;display:block;background:#F4F6F3}
+#carregando{
+  position:fixed;inset:0;background:#0E3B33;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  font-family:system-ui,sans-serif;color:#A9C4BC;font-size:14px;
+}
+#carregando img{width:74px;height:74px;border-radius:14px}
+.giro{
+  width:20px;height:20px;border:2.5px solid rgba(255,255,255,.25);
+  border-top-color:#fff;border-radius:50%;animation:g .7s linear infinite;
+}
+@keyframes g{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="carregando">
+  <img src="icon-192.png" alt="WISE">
+  <div class="giro"></div>
+  <div>Abrindo o portal...</div>
+</div>
+
+<!-- TROQUE a URL abaixo pela URL do seu app publicado no Apps Script -->
+<iframe
+  id="app"
+  src="https://script.google.com/macros/s/AKfycbw4Af-Ig6GAv8gsx-fIChVePfn_0Ux50CgNBqAsblGS4Xpsf8GtKQ1sJctdYErFVdeqSQ/exec"
+  allow="clipboard-write; downloads"
+  onload="document.getElementById('carregando').style.display='none'">
+</iframe>
+
+</body>
+</html>
